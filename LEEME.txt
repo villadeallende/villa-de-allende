@@ -1,0 +1,32 @@
+VILLA DE ALLENDE - Version 2 (cuentas de usuarios)
+
+PASOS (en este orden):
+1. Supabase > SQL Editor: ejecuta 02_usuarios_publican_villa_de_allende.sql (si sale aviso ambar, "Run query").
+2. GitHub: sube y reemplaza estos archivos: index.html, app.js, style.css (supabase.js, header.jpg no cambian).
+3. Supabase > Authentication > URL Configuration: Site URL y Redirect URLs = https://villadeallende.github.io/villa-de-allende/
+4. Hasta aqui NO abras registros. Prueba tu acceso de administrador.
+5. Supabase > Authentication > Sign In / Providers > activa "Allow new users to sign up".
+6. Para muchos usuarios configura SMTP propio (Resend gratis); el correo integrado de Supabase es muy limitado.
+
+QUIEN PUEDE QUE
+- Publico: solo consulta.
+- Usuario con cuenta: publica en Compra y venta y Bolsa de trabajo; edita/oculta/borra solo lo suyo (max 3 activos por categoria, 5 por dia).
+- Administrador (tu): todo. Negocios, Eventos y Ligas solo tu.
+- Moderacion: anuncios nuevos quedan "Pendientes"; los apruebas en el boton "Pendientes". Interruptor "Aprobacion" para apagarla.
+
+7. Ligas (admin): sube tambien ligas-admin.js a GitHub (archivo nuevo). Captura: Ligas > liga > Equipos y jugadores / Generar calendario / Calendario > tocar partido.
+
+8. Diseno: sube tambien la carpeta fonts (tipografias), logo.svg e icon-512.png. Reemplaza index.html, app.js, style.css.
+
+9. Encabezado: sube hero.webp (nueva ilustracion). header.jpg ya no se usa.
+
+
+10. Script 03 (03_reportes_villa_de_allende.sql): correrlo en Supabase DESPUES del 02.
+    Apaga la aprobacion previa (los anuncios salen de inmediato) y crea los reportes.
+    "Reportar" solo avisa al administrador (boton "Reportes" en Inicio); no oculta nada solo.
+    Se puede volver a encender la aprobacion con el boton "Aprobacion" de Inicio.
+
+11. Script 04 (04_hecho_en_villa_de_allende.sql): correrlo DESPUES del 03. Crea la categoria "Hecho en Villa de Allende".
+
+12. legal.js (nuevo): Terminos y condiciones + Aviso de privacidad. Ya trae VILLACORP y solucionestecnolife@gmail.com; si cambian, edita
+    RESPONSABLE (tu nombre completo) y CORREO (correo de contacto). Conviene que un abogado lo revise.

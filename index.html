@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-estilo="joven">
 <head>
 <meta charset="utf-8">
 <title>Villa de Allende</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d4e89">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#213f37">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preload" href="fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="joven.css">
 </head>
 <body>
 <header><div class="wrap">
+<img class="logo" src="logo.svg" alt="" width="50" height="50">
+<div class="kick">Directorio de la comunidad</div>
 <h1>Villa de Allende</h1>
-<p>Lo que necesitas, aquí en la comunidad.</p>
+<p>Tu comunidad, tus oportunidades, tu espacio.</p>
 <button class="rbtn" id="rules" type="button">Reglas y precauciones</button>
 <button class="dots" id="dots" type="button" aria-label="Menú" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
 <div class="menu" id="menu" hidden></div>
@@ -21,15 +25,16 @@
 <div id="banner" class="wrap" hidden></div>
 
 <section id="home" class="wrap">
-<input id="hq" type="search" class="hsearch" placeholder="Buscar negocios, empleos, ventas, eventos" aria-label="Buscar en todo">
+<input id="hq" type="search" class="hsearch" placeholder="Buscar en Villa de Allende" aria-label="Buscar en todo">
 <div id="hmain">
-<p class="hello">Hoy en Villa de Allende</p>
-<div class="feat" id="hoy"><p class="meta">Cargando...</p></div>
-<p class="hello">¿Qué buscas hoy, vecino?</p>
-<div class="grid" id="grid"></div>
-<p class="hello">★ Destacados</p>
+<div class="sec" id="s-hoy"><p class="hello">Hoy en Villa de Allende</p>
+<div class="feat" id="hoy"></div></div>
+<div class="sec" id="s-cat"><p class="hello">¿Qué buscas hoy, vecino?</p>
+<div class="grid" id="grid"></div></div>
+<div class="sec" id="s-feat"><p class="hello">★ Destacados</p>
 <div class="feat" id="feat"></div>
-<div class="row" id="fadm" hidden><button class="btn del" id="fadm-b" type="button">Administrar destacados</button></div>
+<div class="row" id="fadm" hidden><button class="btn del" id="fadm-b" type="button">Administrar destacados</button><button class="btn del" id="fpend-b" type="button">Pendientes (0)</button><button class="btn del" id="fapr-b" type="button">Aprobación</button><button class="btn del" id="frep-b" type="button">Reportes (0)</button></div>
+</div>
 </div>
 <div id="hres"></div>
 </section>
@@ -73,16 +78,21 @@
 <div class="row"><button class="btn pri" id="rclose" type="button">Entendido</button></div>
 </div></div>
 
+<div class="ov" id="lov" hidden style="z-index:40"><div class="sheet" role="dialog" aria-modal="true" id="legalbody"></div></div>
+
 <div class="ov" id="aov" hidden><div class="sheet" role="dialog" aria-modal="true" id="abody"></div></div>
 
 <nav class="nav" id="nav" aria-label="Navegación principal">
 <button type="button" data-n="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
 <button type="button" data-n="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button>
-<button type="button" id="add" class="navadd" aria-label="Publicar" hidden><span>+</span><small>Publicar</small></button>
+<button type="button" id="add" class="navadd" aria-label="Publicar"><span>+</span><small>Publicar</small></button>
 <button type="button" data-n="lig"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2.2-1.1 3.5h-3.8L9 10.2 12 8zM12 3v5M15 10.2l5-1.6M13.9 13.7l3 4.2M10.1 13.7l-3 4.2M9 10.2L4 8.6"/></svg><span>Ligas</span></button>
 <button type="button" data-n="acc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Cuenta</span></button>
 </nav>
 <script src="supabase.js"></script>
 <script src="app.js"></script>
+<script src="ligas-admin.js"></script>
+<script src="estilo.js"></script>
+<script src="legal.js"></script>
 </body>
 </html>
