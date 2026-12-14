@@ -5,6 +5,10 @@
 <title>Villa de Allende</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#213f37">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Villa de Allende">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preload" href="fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,5 +98,7 @@
 <script src="ligas-admin.js"></script>
 <script src="estilo.js"></script>
 <script src="legal.js"></script>
+<script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pwa=e});addEventListener("appinstalled",()=>{window.__pwa=null})</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>

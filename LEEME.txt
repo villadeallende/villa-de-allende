@@ -30,3 +30,6 @@ QUIEN PUEDE QUE
 
 12. legal.js (nuevo): Terminos y condiciones + Aviso de privacidad. Ya trae VILLACORP y solucionestecnolife@gmail.com; si cambian, edita
     RESPONSABLE (tu nombre completo) y CORREO (correo de contacto). Conviene que un abogado lo revise.
+
+13. App instalable desde el navegador (PWA): archivos nuevos manifest.webmanifest, sw.js, icon-192.png, icon-maskable-512.png.
+    En Chrome de Android: menu de los tres puntos > "Instalar app" (o Cuenta > "Instalar la app en tu telefono").
